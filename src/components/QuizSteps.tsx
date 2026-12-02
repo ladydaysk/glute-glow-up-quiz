@@ -309,6 +309,34 @@ export function SocialView({
 }
 
 const CHECKOUT_URL = "https://pay.kiwify.com.br/Ph01JUr";
+
+/** Parametros do anuncio que a Kiwify repassa a venda (UTMs, fbclid, src/sck). */
+const CHAVES_RASTREIO = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src", "sck"];
+const CHAVE_SESSAO = "rastreio_anuncio";
+
+/** Le os parametros da URL de entrada; guarda na sessao para nao perder se a URL mudar durante o quiz. */
+function paramsRastreio(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    const atual = new URLSearchParams(window.location.search);
+    const p = new URLSearchParams();
+    for (const k of CHAVES_RASTREIO) {
+      const v = atual.get(k);
+      if (v) p.set(k, v);
+    }
+    const qs = p.toString();
+    if (qs) {
+      sessionStorage.setItem(CHAVE_SESSAO, qs);
+      return qs;
+    }
+    return sessionStorage.getItem(CHAVE_SESSAO) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+// Captura ja na entrada do site, antes de o quiz trocar de etapa.
+paramsRastreio();
 const ROLETA_DELAY_MS = 15_000;
 const PRECO = 47.9;
 const PRECO_COM_CUPOM = Math.round(PRECO * (1 - DESCONTO_PCT / 100) * 100) / 100;
@@ -397,7 +425,11 @@ export function OfferView({ name: _name }: { name: string }) {
   }, [opened]);
 
   // Cupom vai na URL: a Kiwify aplica sozinha no checkout.
-  const checkoutHref = cupomGanho ? `${CHECKOUT_URL}?coupon=${CUPOM}` : CHECKOUT_URL;
+  // UTMs e fbclid do anuncio vao junto: sem eles a venda nao liga ao anuncio no painel.
+  const [rastreio, setRastreio] = useState("");
+  useEffect(() => setRastreio(paramsRastreio()), []);
+  const qs = [cupomGanho ? `coupon=${CUPOM}` : "", rastreio].filter(Boolean).join("&");
+  const checkoutHref = qs ? `${CHECKOUT_URL}?${qs}` : CHECKOUT_URL;
 
   return (
     <div className="animate-fade-in pt-6 flex flex-col items-center text-center">
