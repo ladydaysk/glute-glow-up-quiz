@@ -462,7 +462,8 @@ function Oferta({ resp: _resp }: { resp: Record<string, string[]> }) {
       </div>
       <div className="mt-6 rounded-3xl overflow-hidden shadow-[var(--shadow-card)] ring-4 ring-primary/70">
         <div className="px-5 py-4 text-primary-foreground text-center" style={{ background: "var(--gradient-cta)" }}>
-          <p className="text-[11px] font-extrabold tracking-[0.2em] opacity-90">SEU PLANO ESTÁ PRONTO</p>
+          <p className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-extrabold tracking-[0.15em]">🎄 OFERTA DE FIM DE ANO</p>
+          <p className="text-[11px] font-extrabold tracking-[0.2em] opacity-90 mt-2">SEU PLANO ESTÁ PRONTO</p>
           <h3 className="text-[26px] font-extrabold leading-tight mt-1">Desafio Tanajura 30 dias</h3>
           <p className="text-sm opacity-95 mt-1">Treino e alimentação pra fazer o bumbum crescer, não a coxa</p>
         </div>
@@ -507,6 +508,7 @@ function Oferta({ resp: _resp }: { resp: Record<string, string[]> }) {
           <p className="text-sm text-muted-foreground">Tudo isso vale <span className="line-through">R$ 214,80</span></p>
           <p className="text-[46px] font-extrabold leading-none text-foreground mt-1">R$ 27,90</p>
           <p className="text-xs text-muted-foreground mt-1">pagamento único, menos de R$ 1 por dia de desafio</p>
+          <p className="text-sm font-bold text-primary mt-2">Preço de fim de ano, válido até 31/12. Comece agora e entre em 2027 com o bumbum que você quer.</p>
           <a
             href={href(CHECKOUT_COMPLETO)}
             onClick={() => ir(27.9)}
