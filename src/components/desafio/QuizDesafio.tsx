@@ -80,7 +80,7 @@ const PERGUNTAS: Pergunta[] = [
   {
     id: "meta",
     q: "O que você quer ver no espelho daqui a 30 dias?",
-    opcoes: [{ txt: "Bumbum maior e mais redondo" }, { txt: "Ganhar massa sem criar barriga" }, { txt: "Encher a calça jeans" }, { txt: "Quero tudo isso" }],
+    opcoes: [{ txt: "Bumbum maior e mais redondo" }, { txt: "Ganhar massa sem criar barriga" }, { txt: "Ficar bonita nas roupas" }, { txt: "Quero tudo isso" }],
   },
   {
     id: "onde",
@@ -105,7 +105,7 @@ const PERGUNTAS: Pergunta[] = [
   {
     id: "perda",
     q: "Se continuar do jeito que está, o que mais vai te incomodar?",
-    opcoes: [{ txt: "A calça continuar sobrando atrás" }, { txt: "Fugir de foto de biquíni" }, { txt: "Treinar e não ver diferença" }, { txt: "Só a coxa crescer" }],
+    opcoes: [{ txt: "As roupas não ficarem bonitas" }, { txt: "Fugir de foto de biquíni" }, { txt: "Treinar e não ver diferença" }, { txt: "Só a coxa crescer" }],
   },
 ];
 
@@ -379,8 +379,8 @@ function Resultado({ resp, onNext }: { resp: Record<string, string[]>; onNext: (
   const semanas = [
     { s: "Semana 1", t: "Você começa a sentir o glúteo no treino", h: 25 },
     { s: "Semana 2", t: "A carga sobe e a execução fica certa", h: 45 },
-    { s: "Semana 3", t: "O bumbum começa a encher", h: 70 },
-    { s: "Semana 4", t: "A calça começa a apertar atrás", h: 95 },
+    { s: "Semana 3", t: "O bumbum começa a crescer", h: 70 },
+    { s: "Semana 4", t: "Você nota a diferença no espelho e nas roupas", h: 95 },
   ];
   return (
     <div className="animate-slide-up">
