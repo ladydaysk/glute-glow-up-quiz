@@ -103,6 +103,11 @@ if(document.readyState==='complete'){setTimeout(function(){('requestIdleCallback
 else{window.addEventListener('load',function(){setTimeout(function(){('requestIdleCallback' in window?requestIdleCallback(l,{timeout:5000}):l());},2500);});}
 })();`;
 
+// Rastreamento Delta (Painel de Vendas do CRM): so no quiz da raiz; /desafio e /planilha ficam fora.
+const RASTREIO_SCRIPT = `(function(){if(location.pathname!=='/')return;function l(){var s=document.createElement('script');s.async=true;s.src='https://crm.adeltasolucoes.com.br/rastreio.js';s.setAttribute('data-id','dfa6997522a848679177e8793d324a9a');document.head.appendChild(s);}
+if(document.readyState==='complete'){l();}else{window.addEventListener('load',l);}
+})();`;
+
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -111,6 +116,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: GTM_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: META_PIXEL_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CLARITY_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: RASTREIO_SCRIPT }} />
         <noscript>
           <img
             height="1"

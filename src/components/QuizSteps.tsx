@@ -473,7 +473,10 @@ export function OfferView({ name: _name }: { name: string }) {
           </div>
 
           {/* OFERTA PRINCIPAL — anel grosso separa do resto da tela */}
-          <div className="rounded-3xl overflow-hidden mb-[18px] text-left shadow-[var(--shadow-soft)] ring-[3px] ring-[oklch(0.6_0.25_12/0.6)]">
+          <div
+            data-rastreio="Oferta: Projeto Tanajura"
+            className="rounded-3xl overflow-hidden mb-[18px] text-left shadow-[var(--shadow-soft)] ring-[3px] ring-[oklch(0.6_0.25_12/0.6)]"
+          >
             <div className="px-5 py-[22px] text-white" style={{ background: "var(--gradient-cta)" }}>
               <span className="inline-block text-[10px] uppercase tracking-[0.16em] font-bold rounded-full px-[11px] py-[5px] mb-3 bg-white/25">
                 🔥 Treino focado em glúteo
